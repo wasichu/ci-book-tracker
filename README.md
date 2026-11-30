@@ -58,6 +58,10 @@ Further background:
 
 ![Google Books settings with an eye control revealing an illustrative API key, not a real credential](docs/screenshots/provider-settings.png)
 
+### Find a book
+
+![The Add a book screen starts with Find a book and keeps Enter manually beside it](docs/screenshots/find-book.png)
+
 ### Book details
 
 ![Book details and reading actions for a sample book](docs/screenshots/book-details.png)
@@ -109,6 +113,11 @@ Open Library can be used without configuration. Google Books and Hardcover can
 use credentials configured on the Settings page or through environment
 variables. Availability and result quality depend on the provider.
 
+Adding a book starts with **Find a book**. Search by title, author, or ISBN,
+choose a result, then review the filled-in details before saving. **Enter
+manually** is the next tab and works offline; drafts are preserved when switching
+between search and manual entry. Existing books open their details for editing.
+
 Metadata lookup is an enhancement, not a requirement. Books can always be
 entered and edited manually, and the rest of the application remains useful
 without internet access.
@@ -120,9 +129,9 @@ require an active reading log. Paste a representative passage, enter how many
 pages, Kindle locations, screens, chapters, or percentage points it covers,
 and provide the corresponding total for the book.
 
-The estimator counts the sample and scales it to an estimated total. Sample
-text and results are not saved. The same estimator is available while adding
-or editing a book, where its result can be applied directly to the book form.
+The estimator counts the sample and scales it to an estimated total. The same
+estimator is available while adding or editing a book, where its result can
+be applied directly to the book form.
 
 ## Philosophy
 

@@ -10,7 +10,7 @@ defmodule CiBookTrackerWeb.HomeLiveTest do
 
     assert has_element?(view, "#reading-log-selector")
     assert has_element?(view, "#empty-reading-logs", "No reading logs yet")
-    assert has_element?(view, "#create-reading-log", "Create New Reading Log")
+    assert has_element?(view, "#create-reading-log", "New Reading Log")
 
     assert has_element?(
              view,
@@ -41,6 +41,12 @@ defmodule CiBookTrackerWeb.HomeLiveTest do
     assert has_element?(view, "#reading-log-#{french.id}", "(fr)")
     assert has_element?(view, "#reading-log-#{french.id}", "100 thousand words")
     assert has_element?(view, "#open-reading-log-#{french.id}", "Open")
+
+    assert has_element?(
+             view,
+             "#reading-log-link-#{french.id}[href='/reading-logs/#{french.id}/open']",
+             "French novels"
+           )
 
     assert has_element?(
              view,

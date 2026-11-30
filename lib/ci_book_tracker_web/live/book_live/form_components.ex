@@ -44,7 +44,7 @@ defmodule CiBookTrackerWeb.BookLive.FormComponents do
         <.input
           field={@metadata_form[:provider]}
           type="select"
-          label="Metadata source"
+          label="Search source"
           options={@provider_options}
         />
         <.input
@@ -362,10 +362,11 @@ defmodule CiBookTrackerWeb.BookLive.FormComponents do
     """
   end
 
-  defp metadata_heading(nil), do: "Find metadata"
+  defp metadata_heading(nil), do: "Find a book"
   defp metadata_heading(_book), do: "Refresh metadata"
 
-  defp metadata_intro(nil), do: "Optional. Find a book, then review the details before saving."
+  defp metadata_intro(nil),
+    do: "Choose a result to fill in the book details, then review before saving."
 
   defp metadata_intro(_book),
     do:

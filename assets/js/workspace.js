@@ -64,7 +64,13 @@ export const Workspace = {
   },
   setProgress(value) {
     this.root.dataset.progress = value
-    this.root.querySelector("[data-toggle-progress]")?.setAttribute("aria-expanded", String(value === "open"))
+    const button = this.root.querySelector("[data-toggle-progress]")
+    if (button) {
+      const label = value === "open" ? "Hide progress summary" : "Show progress summary"
+      button.setAttribute("aria-expanded", String(value === "open"))
+      button.setAttribute("aria-label", label)
+      button.setAttribute("title", label)
+    }
     safely(() => localStorage.setItem("ci.progress", value))
   },
   destroyed() {

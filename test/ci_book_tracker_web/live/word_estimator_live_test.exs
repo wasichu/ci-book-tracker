@@ -8,7 +8,13 @@ defmodule CiBookTrackerWeb.WordEstimatorLiveTest do
 
     assert has_element?(view, "#word-estimator-page", "Word Count Estimator")
     assert has_element?(view, "#word-estimator-form")
-    assert has_element?(view, "#word-estimate-helper", "The sample is never saved.")
+
+    assert has_element?(
+             view,
+             "#word-estimate-helper",
+             "Paste a representative sample to estimate the whole book."
+           )
+
     assert has_element?(view, "#sample-word-count", "0")
     assert has_element?(view, "#clear-word-estimate", "Clear")
     refute has_element?(view, "#copy-word-estimate")

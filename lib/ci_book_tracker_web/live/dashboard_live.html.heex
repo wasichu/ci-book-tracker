@@ -65,8 +65,9 @@
           type="button"
           class="workspace-icon-button"
           data-toggle-progress
-          aria-label="Toggle progress summary"
-          phx-mounted={JS.ignore_attributes("aria-expanded")}
+          aria-label="Hide progress summary"
+          title="Hide progress summary"
+          phx-mounted={JS.ignore_attributes(["aria-expanded", "aria-label", "title"])}
           aria-controls="summary-cards"
           aria-expanded="true"
         ><.icon name="hero-chart-bar" class="size-4" /></button>
@@ -76,7 +77,8 @@
           phx-click="toggle_inspector"
           aria-expanded={to_string(@inspector_open?)}
           aria-controls="book-inspector"
-          aria-label="Toggle book inspector"
+          aria-label={if @inspector_open?, do: "Hide book inspector", else: "Show book inspector"}
+          title={if @inspector_open?, do: "Hide book inspector", else: "Show book inspector"}
           class="workspace-icon-button"
         ><.icon name="hero-view-columns" class="size-4" /></button>
       </div>
@@ -165,6 +167,7 @@
               id={"book-#{book.id}-edit"}
               navigate={~p"/books/#{book.id}/edit"}
               aria-label={"Edit #{book.title}"}
+              title={"Edit #{book.title}"}
               class="workspace-icon-button"
             ><.icon name="hero-pencil-square" class="size-4" /></.link>
           </article>

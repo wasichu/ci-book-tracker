@@ -32,7 +32,7 @@ defmodule CiBookTrackerWeb.WordEstimatorComponents do
           <div>
             <h2 class="font-semibold text-slate-900">Word Estimate Helper</h2>
             <p class="mt-1 text-sm leading-6 text-slate-600">
-              Paste a representative sample to estimate the whole book. The sample is never saved.
+              Paste a representative sample to estimate the whole book.
             </p>
           </div>
         </div>

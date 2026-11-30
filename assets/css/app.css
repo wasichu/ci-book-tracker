@@ -239,13 +239,17 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .log-section-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
 .log-section-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
 #reading-log-list.log-list { display: flex; flex-direction: column; gap: 0; border-block: 1px solid var(--work-line); }
-.log-row { display: flex; gap: 16px; align-items: center; padding: 23px 4px; border-bottom: 1px solid var(--work-line); transition: background .15s; }
+.log-row { position: relative; display: flex; gap: 16px; align-items: center; padding: 23px 4px; border-bottom: 1px solid var(--work-line); transition: background .15s; }
+.log-row-link::after { content: ""; position: absolute; inset: 0; }
+.log-row-link:focus-visible { outline: none; }
+.log-row-link:focus-visible::after { outline: 2px solid var(--work-accent); outline-offset: -2px; border-radius: 6px; }
+.log-row-actions > :is(a, button) { position: relative; z-index: 1; }
 .log-row:last-child { border-bottom: 0; }
 .log-row:hover { background: var(--work-soft); }
 .log-language-badge { display: grid; place-items: center; width: 42px; height: 46px; flex-shrink: 0; border: 1px solid var(--work-line); border-radius: 6px; color: var(--work-muted); background: var(--work-soft); font: 12px ui-monospace, monospace; letter-spacing: 1px; }
 .log-selector-heading .workspace-eyebrow, .log-section-heading h2 { color: var(--work-accent); }
 .log-selector .log-language-badge { background: var(--work-selected); border-color: light-dark(#cdc0e1, #635b7c); color: var(--work-accent); }
-.log-selector .log-row:hover { background: light-dark(#f0ebf8, #343047); }
+.log-selector .log-row:is(:hover, :focus-within) { background: light-dark(#f0ebf8, #343047); }
 .log-selector .log-row-actions > .workspace-button:hover, .log-selector #create-reading-log:hover { background: light-dark(#eae4f4, #443b58); border-color: light-dark(#b7a2d1, #9278ae); }
 .log-row-description { min-width: 0; flex: 1; }
 .log-row-description h3 { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }

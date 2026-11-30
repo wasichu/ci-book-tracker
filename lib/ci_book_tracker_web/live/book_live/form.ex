@@ -34,7 +34,7 @@ defmodule CiBookTrackerWeb.BookLive.Form do
        |> assign(:metadata_provider_options, metadata_provider_options())
        |> assign(:metadata_provider, "open_library")
        |> assign(:metadata_refresh?, metadata_refresh?)
-       |> assign(:form_tab, if(metadata_refresh?, do: "metadata", else: "book"))
+       |> assign(:form_tab, if(is_nil(book) or metadata_refresh?, do: "metadata", else: "book"))
        |> assign(:metadata_query, FormParams.initial_metadata_query(book, metadata_refresh?))
        |> assign(:metadata_results, [])
        |> assign(:metadata_status, :idle)
@@ -180,7 +180,11 @@ defmodule CiBookTrackerWeb.BookLive.Form do
          |> assign(:form, to_form(params, as: :book))
          |> assign(:selected_cover_result_id, nil)
          |> assign(:metadata_status, :selected)
-         |> assign(:metadata_message, "Metadata added to the form. Review it before saving.")}
+         |> assign(
+           :metadata_message,
+           "Book details added to the form. Review them before saving."
+         )
+         |> assign(:form_tab, "book")}
     end
   end
 
@@ -282,16 +286,7 @@ defmodule CiBookTrackerWeb.BookLive.Form do
         </header>
         <nav class="workspace-tabs workspace-editor-tabs" aria-label="Book editor sections">
           <button
-            :for={
-              {tab, label} <- [
-                {"book", "Book"},
-                {"cover", "Cover"},
-                {"estimate", "Word estimate"},
-                {"history", "Reading dates"},
-                {"notes", "Notes"},
-                {"metadata", "Find metadata"}
-              ]
-            }
+            :for={{tab, label} <- editor_tabs(@book)}
             id={"editor-tab-#{tab}"}
             type="button"
             phx-click="select_form_tab"
@@ -478,11 +473,26 @@ defmodule CiBookTrackerWeb.BookLive.Form do
   defp metadata_refresh?(_book, %{"metadata" => "refresh"}), do: true
   defp metadata_refresh?(_book, _params), do: false
 
+  defp editor_tabs(book) do
+    detail_tabs = [
+      {"cover", "Cover"},
+      {"estimate", "Word estimate"},
+      {"history", "Reading dates"},
+      {"notes", "Notes"}
+    ]
+
+    if book do
+      [{"book", "Book"} | detail_tabs] ++ [{"metadata", "Find a book"}]
+    else
+      [{"metadata", "Find a book"}, {"book", "Enter manually"} | detail_tabs]
+    end
+  end
+
   defp page_title(:new), do: "Add book"
   defp page_title(:edit), do: "Edit book"
   defp form_heading(nil), do: "Add a book"
   defp form_heading(_book), do: "Edit book"
-  defp form_intro(nil), do: "Start with what you know. Everything except the title is optional."
+  defp form_intro(nil), do: "Find your book, or enter its details manually."
   defp form_intro(_book), do: "Update the details and reading history for this book."
 
   defp cover_error_message(:invalid_url), do: "Enter a valid http or https cover image URL."

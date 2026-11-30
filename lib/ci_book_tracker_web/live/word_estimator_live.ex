@@ -34,7 +34,7 @@ defmodule CiBookTrackerWeb.WordEstimatorLive do
             Word Count Estimator
           </h1>
           <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-            Estimate a book's total words from a representative sample. Nothing entered here is saved.
+            Estimate a book's total words from a representative sample.
           </p>
         </header>
 

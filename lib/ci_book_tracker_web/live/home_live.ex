@@ -39,7 +39,7 @@ defmodule CiBookTrackerWeb.HomeLive do
     <Layouts.app flash={@flash} workspace={@workspace}>
       <section id="reading-log-selector" class="log-selector">
         <header class="log-selector-heading">
-          <p class="workspace-eyebrow">Your workspace</p>
+          <p class="workspace-eyebrow">Your reading</p>
           <h1>Reading logs</h1>
           <p class="workspace-muted">Choose a language, pick up a book, and keep going.</p>
         </header>
@@ -56,7 +56,7 @@ defmodule CiBookTrackerWeb.HomeLive do
                 navigate={~p"/reading-logs/new"}
                 class="workspace-button"
               >
-                <.icon name="hero-plus" class="size-4" /> Create New Reading Log
+                <.icon name="hero-plus" class="size-4" /> New Reading Log
               </.link>
               <.link
                 id="restore-backup"
@@ -83,7 +83,15 @@ defmodule CiBookTrackerWeb.HomeLive do
                 reading_log.language_code
               )}</span>
               <div class="log-row-description">
-                <h3>{reading_log.name}</h3>
+                <h3>
+                  <.link
+                    id={"reading-log-link-#{reading_log.id}"}
+                    href={~p"/reading-logs/#{reading_log.id}/open"}
+                    class="log-row-link"
+                  >
+                    {reading_log.name}
+                  </.link>
+                </h3>
                 <p class="workspace-muted">
                   {ReadingLogFormat.language_name(reading_log.language_code)} ({reading_log.language_code})
                   <span aria-hidden="true" class="mx-2">·</span>

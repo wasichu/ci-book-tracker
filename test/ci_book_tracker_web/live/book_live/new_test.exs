@@ -39,9 +39,19 @@ defmodule CiBookTrackerWeb.BookLive.NewTest do
     {:ok, view, _html} = live(conn, ~p"/books/new")
 
     assert has_element?(view, "#add-book-page")
+
+    assert has_element?(
+             view,
+             ".workspace-editor-tabs > button:first-child#editor-tab-metadata[aria-pressed=true]",
+             "Find a book"
+           )
+
+    refute has_element?(view, "#editor-panel-metadata[hidden]")
+    assert has_element?(view, "#add-book-form[hidden]")
+    assert has_element?(view, "#editor-tab-book", "Enter manually")
     assert has_element?(view, "#add-book-form")
     assert has_element?(view, "#metadata-search-form")
-    assert has_element?(view, "label", "Metadata source")
+    assert has_element?(view, "label", "Search source")
     assert has_element?(view, "#metadata_provider option[value='open_library']", "Open Library")
     assert has_element?(view, "#metadata_provider option[value='google_books']", "Google Books")
     assert has_element?(view, "#metadata_provider option[value='all']", "All providers")
@@ -51,7 +61,13 @@ defmodule CiBookTrackerWeb.BookLive.NewTest do
     assert has_element?(view, "label", "Page count")
     assert has_element?(view, "label", "Estimated Total Words")
     assert has_element?(view, "#word-estimate-helper", "Word Estimate Helper")
-    assert has_element?(view, "#word-estimate-helper", "The sample is never saved.")
+
+    assert has_element?(
+             view,
+             "#word-estimate-helper",
+             "Paste a representative sample to estimate the whole book."
+           )
+
     assert has_element?(view, "#apply-word-estimate[disabled]", "Apply Estimate")
     refute has_element?(view, "#calculated-estimated-words")
     assert has_element?(view, "label", "Difficulty")
@@ -150,6 +166,8 @@ defmodule CiBookTrackerWeb.BookLive.NewTest do
     |> element("button[phx-click='select_metadata']")
     |> render_click()
 
+    refute has_element?(view, "#add-book-form[hidden]")
+    assert has_element?(view, "#editor-tab-book[aria-pressed=true]")
     assert has_element?(view, "#book_title[value='Short Stories in Spanish']")
     assert has_element?(view, "#book_author[value='Olly Richards']")
     assert has_element?(view, "#book_page_count[value='240']")
@@ -206,7 +224,7 @@ defmodule CiBookTrackerWeb.BookLive.NewTest do
     |> element("button[phx-click='select_metadata']")
     |> render_click()
 
-    assert has_element?(view, "#metadata-message", "Review it before saving")
+    assert has_element?(view, "#metadata-message", "Review them before saving")
     assert has_element?(view, "#book_title[value='Cien anos de soledad']")
     assert has_element?(view, "#book_author[value='Gabriel Garcia Marquez']")
     assert has_element?(view, "#book_page_count[value='417']")
@@ -400,7 +418,11 @@ defmodule CiBookTrackerWeb.BookLive.NewTest do
     render_async(view)
 
     assert has_element?(view, "#metadata-message", "unavailable right now")
-    assert has_element?(view, "#add-book-form")
+    view |> element("#editor-tab-book") |> render_click()
+    refute has_element?(view, "#add-book-form[hidden]")
+    view |> form("#add-book-form", book: %{title: "An offline book"}) |> render_submit()
+    assert_redirect(view, ~p"/dashboard")
+    assert Enum.any?(Library.list_books!(), &(&1.title == "An offline book"))
   end
 
   test "explains Google Books quota failures", %{conn: conn} do
